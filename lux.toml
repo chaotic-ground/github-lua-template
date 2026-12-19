@@ -4,7 +4,7 @@ lua = ">=5.1"
 
 [description]
 summary = "Template for small, reviewable Lua libraries in chaotic-ground."
-license = "GPL-3.0-or-later"
+license = "MIT"
 homepage = "https://github.com/chaotic-ground/github-lua-template"
 
 [source]
