@@ -19,7 +19,6 @@
 # Lint tools downloaded by CI
 /actionlint
 /stylua
-/selene
 
 # uv
 /.venv/
