@@ -1,4 +1,8 @@
-# No import block yet: the ruleset does not exist. Once applied, import it by "github-lua-template:<id>".
+import {
+  id = "github-lua-template:30011108"
+  to = github_repository_ruleset.default
+}
+
 resource "github_repository_ruleset" "default" {
   name        = "default"
   repository  = github_repository.this.name
