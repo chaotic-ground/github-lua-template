@@ -18,8 +18,6 @@ resource "github_repository" "this" {
   has_projects                = false
   has_wiki                    = false
   is_template                 = true
-  merge_commit_message        = "PR_BODY"
-  merge_commit_title          = "PR_TITLE"
   name                        = "github-lua-template"
   squash_merge_commit_message = "PR_BODY"
   squash_merge_commit_title   = "PR_TITLE"
