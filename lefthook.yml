@@ -10,6 +10,9 @@ pre-commit:
     selene:
       glob: "*.lua"
       run: selene {staged_files}
+    yamllint:
+      glob: "*.{yml,yaml}"
+      run: uv run --frozen --group lint yamllint --strict {staged_files}
 
 pre-push:
   commands:

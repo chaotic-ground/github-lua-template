@@ -92,7 +92,7 @@ jobs:
           while IFS= read -r file; do
             case "$file" in
               *.md | LICENSE | .tf/* | .github/* | updatecli/* | .??*) ;;
-              lefthook.yml | stylua.toml | selene.toml | busted.yml) ;;
+              lefthook.yml | stylua.toml | selene.toml | busted.yml | pyproject.toml | uv.lock) ;;
               *) echo "'$file' is the library's own; '$type' is fine here."; exit 0 ;;
             esac
           done < "$files"

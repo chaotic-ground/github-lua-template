@@ -1,4 +1,5 @@
 ---
+base: lua51
 name: busted
 globals:
   describe: {args: [{type: string}, {type: function}]}

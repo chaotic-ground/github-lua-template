@@ -1,2 +1,2 @@
-# Lua 5.1 is the oldest target; the CI matrix catches 5.1 functions later versions removed.
-std = "lua51+busted"
+# busted.yml is the Lua 5.1 standard library plus busted's globals for the specs.
+std = "busted"

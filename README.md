@@ -39,7 +39,8 @@ lx --lua-version 5.1 test    # or on a given version: 5.1, 5.2, 5.3, 5.4, jit
 Code is formatted with [StyLua](https://github.com/JohnnyMorganz/StyLua) and linted with
 [selene](https://github.com/Kampfkarren/selene) against the Lua 5.1 standard library. Run
 `lefthook install` once after cloning to have both run on commit and the tests run on push.
-Tool versions are pinned in `.tool-versions`, which updatecli keeps current.
+Tool versions are pinned in `.tool-versions`, which updatecli keeps current. yamllint runs
+through uv (`uv run --frozen --group lint yamllint --strict .`), pinned in `uv.lock`.
 
 ## Releases
 
