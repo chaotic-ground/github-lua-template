@@ -1,0 +1,22 @@
+package = "lua-template"
+version = "0.1.0"  # x-release-please-version
+lua = ">=5.1"
+
+[description]
+summary = "Template for small, reviewable Lua libraries in chaotic-ground."
+license = "GPL-3.0-or-later"
+homepage = "https://github.com/chaotic-ground/github-lua-template"
+
+[source]
+url = "git+https://github.com/chaotic-ground/github-lua-template"
+
+[build]
+type = "builtin"
+
+[dependencies]
+
+[test_dependencies]
+busted = ">=2.0.0"
+
+[test]
+type = "busted"
