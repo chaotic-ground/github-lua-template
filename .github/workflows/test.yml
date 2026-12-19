@@ -32,7 +32,7 @@ jobs:
           persist-credentials: false
       # Lux builds PUC Lua without dlopen, so busted's C dependency (LuaFileSystem) can't load.
       - if: matrix.lua != 'jit'
-        uses: leafo/gh-actions-lua@d84e7d61946edb679210088bc1378c099fde51fe  # v9.1.0
+        uses: leafo/gh-actions-lua@32909a2dea0a48c433aec79e7fcd31b4cd55800f  # v13.1.0
         with:
           luaVersion: ${{ matrix.lua }}
           buildCache: false
