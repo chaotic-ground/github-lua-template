@@ -13,9 +13,6 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: ${{ github.event_name != 'push' }}
 
-env:
-  LUX_VERSION: "0.55.10"
-
 jobs:
   test:
     strategy:
@@ -36,9 +33,11 @@ jobs:
         with:
           luaVersion: ${{ matrix.lua }}
           buildCache: false
+      - id: version
+        run: echo "lux=$(awk '$1 == "lux" { print $2 }' .tool-versions)" >> "$GITHUB_OUTPUT"
       - uses: lumen-oss/gh-actions-lux@773ed71fc416002ea236b672563368154b7a00fa  # v1.0.2
         with:
-          version: ${{ env.LUX_VERSION }}
+          version: ${{ steps.version.outputs.lux }}
       # A fresh tree per job: the Lux cache is shared across the matrix and may hold another job's Lua.
       - run: |
           if [ "$LUA" = jit ]; then

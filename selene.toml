@@ -1,0 +1,2 @@
+# Lua 5.1 is the oldest target; the CI matrix catches 5.1 functions later versions removed.
+std = "lua51+busted"
