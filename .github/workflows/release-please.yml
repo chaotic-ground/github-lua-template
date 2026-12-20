@@ -13,6 +13,8 @@ permissions: {}
 
 jobs:
   release-please:
+    # The template is copied, never released, so only copies run this.
+    if: github.repository != 'chaotic-ground/github-lua-template'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
