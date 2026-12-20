@@ -18,7 +18,6 @@
 
 # Lint tools downloaded by CI
 /actionlint
-/stylua
 
 # uv
 /.venv/

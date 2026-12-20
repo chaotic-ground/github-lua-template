@@ -75,12 +75,13 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           persist-credentials: false
-      - run: |
-          v="$(awk '$1 == "stylua" { print $2 }' .tool-versions)"
-          base=https://github.com/JohnnyMorganz/StyLua/releases/download
-          curl -sSfL -o stylua.zip "${base}/v${v}/stylua-linux-x86_64.zip"
-          unzip -q stylua.zip stylua && rm stylua.zip
-          ./stylua --check .
+      - id: version
+        run: echo "stylua=$(awk '$1 == "stylua" { print $2 }' .tool-versions)" >> "$GITHUB_OUTPUT"
+      - uses: JohnnyMorganz/stylua-action@76fd70c03e6340ceaf673366712db9b20560b402  # v5.0.0
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          version: ${{ steps.version.outputs.stylua }}
+          args: --check .
 
   selene:
     runs-on: ubuntu-latest
